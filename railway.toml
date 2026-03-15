@@ -1,0 +1,10 @@
+[build]
+builder = "DOCKERFILE"
+
+[deploy]
+# Run once and exit — Railway restarts the container on the cron schedule below.
+# This is far cheaper than a persistent 24/7 process.
+startCommand = "node dist/run-once.js"
+cronSchedule = "0 12 * * 1-5"
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 3
